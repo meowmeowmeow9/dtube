@@ -1,0 +1,81 @@
+### 1. Login first — grab a token from the response
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "logintest",
+  "password": "correctpass123"
+}
+
+### 2. Create a video (PROTECTED — paste your token below)
+POST http://localhost:3000/api/videos
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNGY2ZDlkNzRiZjRlZTQwNDM5YTIzOSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzgzODY3NTY3LCJleHAiOjE3ODQwNDAzNjd9.X9xj6sbJ51Wh1xyQmgJ0BybErQOF6C8vP6tp0H1tJBA
+
+{
+  "title": "My First Video",
+  "description": "Testing the upload route",
+  "videoUrl": "https://www.w3schools.com/html/mov_bbb.mp4"
+}
+
+### 3. Create a video WITHOUT a token (should FAIL with 401)
+POST http://localhost:3000/api/videos
+Content-Type: application/json
+
+{
+  "title": "Should Not Work",
+  "description": "No token attached",
+  "videoUrl": "https://www.w3schools.com/html/mov_bbb.mp4"
+}
+
+### 4. Get all videos (PUBLIC — no token needed)
+GET http://localhost:3000/api/videos
+
+###5
+GET http://localhost:3000/api/videos/6a521afe9f18acd06ae86b7d
+
+### Login first — get a token
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "logintest",
+  "password": "correctpass123"
+}
+
+### Like a video (toggle — run twice to unlike)
+POST http://localhost:3000/api/videos/6a53a869b18b25c3abadc638/like
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNGY2ZDlkNzRiZjRlZTQwNDM5YTIzOSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzgzODY3OTIxLCJleHAiOjE3ODQwNDA3MjF9.9TL7AY10L_QDHRCX29S3f8qGjS7BVG1K0jnucz4TG8k
+
+### Create a comment (protected)
+POST http://localhost:3000/api/videos/6a53a869b18b25c3abadc638/comments
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNGY2ZDlkNzRiZjRlZTQwNDM5YTIzOSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzgzODY3OTIxLCJleHAiOjE3ODQwNDA3MjF9.9TL7AY10L_QDHRCX29S3f8qGjS7BVG1K0jnucz4TG8k
+
+{
+  "text": "This is a test comment!"
+}
+
+### Create comment without token (should FAIL — 401)
+POST http://localhost:3000/api/videos/PASTE_VIDEO_ID_HERE/comments
+Content-Type: application/json
+
+{
+  "text": "This should not work"
+}
+
+### Get all comments for a video (PUBLIC — no token)
+GET http://localhost:3000/api/videos/PASTE_VIDEO_ID_HERE/comments
+
+### Delete a comment (protected — author only)
+DELETE http://localhost:3000/api/comments/PASTE_COMMENT_ID_HERE
+Authorization: Bearer PASTE_TOKEN_HERE
+
+### trending
+
+GET http://localhost:3000/api/trending
+
+###
+
+GET http://localhost:3000/api/videos/search/My+first+video
